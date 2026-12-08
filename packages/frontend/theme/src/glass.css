@@ -1,0 +1,238 @@
+/* ═══════════════════════════════════════════════════════════════
+ * XM (XMCore) — 全生态统一纯净浅色扁平容器与弹窗规范
+ *
+ * 📢 大厂级 Monorepo 统一规约：
+ * 全生态收束为单一纯净浅色白色主题。
+ * 纯白卡片底座、清晰边框、高对比度文字与扁平微投影。
+ * 零暗色、零 Blur 性能损耗、零 WebView2 兼容性问题。
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* 🌟 1. 弹窗背景遮罩 (Modal Flat Dark Overlay) */
+.xm-dialog-mask,
+.xm-dialog-container > div:first-child {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 🌟 2. 弹窗主容器 (纯净浅白实体面板 — 仅在非 glass 表面模式下生效) */
+html:not([data-xm-surface="glass"]) .xm-dialog-glass,
+html:not([data-xm-surface="glass"]) [data-glass="true"].shadow-2xl,
+html:not([data-xm-surface="glass"]) [data-dialog-glass="true"].shadow-2xl {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border, #e5e7eb) !important;
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 🌟 3. 内部组卡片 (浅灰次级底色) */
+[data-glass="true"] .grid.rounded-xl,
+[data-glass="true"] .p-4.rounded-xl,
+[data-glass="true"] .p-5.rounded-xl,
+[data-dialog-glass="true"] .grid.rounded-xl,
+[data-dialog-glass="true"] .p-4.rounded-xl,
+[data-dialog-glass="true"] .p-5.rounded-xl,
+.xm-dialog-glass .grid.rounded-xl,
+.xm-dialog-glass .p-4.rounded-xl,
+.xm-dialog-glass .p-5.rounded-xl {
+  background-color: var(--bg-panel, #f9fafb) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border, #e5e7eb) !important;
+}
+
+/* 🌟 4. 开关控件特权保障 */
+.xm-switch-handle,
+[role="switch"] .xm-switch-handle,
+[data-glass="true"] .xm-switch-handle {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+  opacity: 1 !important;
+}
+
+/* 🌟 5. 提示黄框/Alert 适配 */
+[data-glass="true"] [class*="bg-amber-"],
+[data-dialog-glass="true"] [class*="bg-amber-"],
+.xm-dialog-glass [class*="bg-amber-"] {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  border: 1px solid rgba(245, 158, 11, 0.25) !important;
+  color: var(--text-primary, #111827) !important;
+}
+
+[data-glass="true"] [class*="text-amber-"],
+[data-dialog-glass="true"] [class*="text-amber-"],
+.xm-dialog-glass [class*="text-amber-"] {
+  color: var(--warning, #d97706) !important;
+}
+
+/* 🌟 6. 纯净浅色文本响应 */
+.xm-dialog-glass,
+[data-glass="true"],
+[data-dialog-glass="true"] {
+  color: var(--text-primary, #111827);
+}
+
+[data-glass="true"] h1, [data-glass="true"] h2, [data-glass="true"] h3, [data-glass="true"] h4, [data-glass="true"] h5, [data-glass="true"] h6,
+[data-dialog-glass="true"] h1, [data-dialog-glass="true"] h2, [data-dialog-glass="true"] h3, [data-dialog-glass="true"] h4, [data-dialog-glass="true"] h5, [data-dialog-glass="true"] h6,
+.xm-dialog-glass h1, .xm-dialog-glass h2, .xm-dialog-glass h3, .xm-dialog-glass h4, .xm-dialog-glass h5, .xm-dialog-glass h6 {
+  color: var(--text-primary, #111827) !important;
+}
+
+[data-glass="true"] label,
+[data-dialog-glass="true"] label,
+.xm-dialog-glass label {
+  color: var(--text-primary, #111827) !important;
+  font-weight: 500 !important;
+}
+
+/* 🌟 7. 输入框 (Input / Textarea / Select) 纯净浅色 */
+[data-glass="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([class*="bg-transparent"]),
+[data-glass="true"] textarea:not([class*="bg-transparent"]),
+[data-glass="true"] select,
+[data-dialog-glass="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([class*="bg-transparent"]),
+[data-dialog-glass="true"] textarea:not([class*="bg-transparent"]),
+[data-dialog-glass="true"] select,
+.xm-dialog-glass input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([class*="bg-transparent"]),
+.xm-dialog-glass textarea:not([class*="bg-transparent"]),
+.xm-dialog-glass select {
+  color: var(--text-primary, #111827) !important;
+  background-color: #ffffff !important;
+  border-color: var(--border, #e5e7eb) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+}
+
+[data-glass="true"] input::placeholder,
+[data-glass="true"] textarea::placeholder,
+[data-dialog-glass="true"] input::placeholder,
+[data-dialog-glass="true"] textarea::placeholder,
+.xm-dialog-glass input::placeholder,
+.xm-dialog-glass textarea::placeholder {
+  color: var(--text-muted, #9ca3af) !important;
+  opacity: 1 !important;
+}
+
+[data-glass="true"] input:focus:not(:disabled),
+[data-glass="true"] textarea:focus:not(:disabled),
+[data-glass="true"] select:focus:not(:disabled),
+[data-dialog-glass="true"] input:focus:not(:disabled),
+[data-dialog-glass="true"] textarea:focus:not(:disabled),
+[data-dialog-glass="true"] select:focus:not(:disabled),
+.xm-dialog-glass input:focus:not(:disabled),
+.xm-dialog-glass textarea:focus:not(:disabled),
+.xm-dialog-glass select:focus:not(:disabled) {
+  border-color: var(--brand, #2f7ef6) !important;
+  box-shadow: inset 0 0 0 2px rgba(var(--brand-rgb, 47, 126, 246), 0.15) !important;
+  outline: none !important;
+}
+
+[data-glass="true"] select option,
+[data-dialog-glass="true"] select option,
+.xm-dialog-glass select option {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* 🌟 8. 按钮 (Button / Actions) 纯净浅色质感 */
+.xm-btn-primary,
+[data-glass="true"] .xm-btn-primary,
+[data-dialog-glass="true"] .xm-btn-primary,
+.xm-dialog-glass .xm-btn-primary {
+  color: #ffffff !important;
+  background-color: var(--brand, #2f7ef6) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.xm-btn-secondary,
+[data-glass="true"] .xm-btn-secondary,
+[data-dialog-glass="true"] .xm-btn-secondary,
+.xm-dialog-glass .xm-btn-secondary {
+  color: var(--text-primary, #111827) !important;
+  background-color: var(--bg-secondary, #f3f4f6) !important;
+  border: 1px solid var(--border, #e5e7eb) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.xm-btn-secondary:hover,
+[data-glass="true"] .xm-btn-secondary:hover,
+[data-dialog-glass="true"] .xm-btn-secondary:hover,
+.xm-dialog-glass .xm-btn-secondary:hover {
+  background-color: var(--bg-muted, #e5e7eb) !important;
+  border-color: var(--border-active, #d1d5db) !important;
+}
+
+/* 🌟 9. 标准浅色纯白面板 Class */
+.apple-glass-panel,
+.xm-glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--border, #e5e7eb);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* 🌟 10. 吸顶浅色顶栏与容器 Class */
+.glass-sticky-bar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  flex-shrink: 0;
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.glass-pro-container {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--border, #e5e7eb);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ * 🌟 11. 全生态统一液态毛玻璃浮层规范 (Liquid Acrylic Glass Float)
+ * 来源：由原 Toast 高品质玻璃质感提炼沉淀为生态级设计令牌与类名
+ * 适用于：Toast 提示、BackTop 回到顶部、悬浮微件、全局吸顶通知等
+ * ═══════════════════════════════════════════════════════════════ */
+:root {
+  --xm-glass-acrylic-bg: rgba(255, 255, 255, 0.72);
+  --xm-glass-acrylic-bg-hover: rgba(255, 255, 255, 0.88);
+  --xm-glass-acrylic-border: rgba(255, 255, 255, 0.65);
+  --xm-glass-acrylic-border-hover: rgba(var(--brand-rgb, 47, 126, 246), 0.45);
+  --xm-glass-acrylic-blur: 24px;
+  --xm-glass-acrylic-saturate: 190%;
+  --xm-glass-acrylic-contrast: 102%;
+  --xm-glass-acrylic-shadow: 0 16px 36px 0 rgba(0, 0, 0, 0.12), 
+                             0 4px 12px 0 rgba(0, 0, 0, 0.04), 
+                             inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.9), 
+                             inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  --xm-glass-acrylic-shadow-hover: 0 18px 42px -4px rgba(0, 0, 0, 0.16), 
+                                   0 6px 16px 0 rgba(0, 0, 0, 0.06), 
+                                   inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.98), 
+                                   inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.xm-glass-acrylic,
+.xm-glass-float,
+.xm-toast-glass {
+  background: var(--xm-glass-acrylic-bg) !important;
+  backdrop-filter: blur(var(--xm-glass-acrylic-blur)) saturate(var(--xm-glass-acrylic-saturate)) contrast(var(--xm-glass-acrylic-contrast)) !important;
+  -webkit-backdrop-filter: blur(var(--xm-glass-acrylic-blur)) saturate(var(--xm-glass-acrylic-saturate)) contrast(var(--xm-glass-acrylic-contrast)) !important;
+  border: 1px solid var(--xm-glass-acrylic-border) !important;
+  box-shadow: var(--xm-glass-acrylic-shadow) !important;
+}
+
+.xm-glass-acrylic:hover,
+.xm-glass-float:hover {
+  background: var(--xm-glass-acrylic-bg-hover) !important;
+  border-color: var(--xm-glass-acrylic-border-hover) !important;
+  box-shadow: var(--xm-glass-acrylic-shadow-hover) !important;
+}
+

@@ -1,0 +1,114 @@
+{
+  "name": "@xmcore/ui",
+  "version": "1.2.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/utils/solidEventSanitizer.ts",
+    "./src/utils/clusterAudioGuardian.ts"
+  ],
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/ui.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@xmcore/theme": "workspace:*",
+    "@xmcore/tokens": "workspace:*",
+    "@xmcore/utils": "workspace:*",
+    "hls.js": "1.5.17"
+  },
+  "peerDependencies": {
+    "@solidjs/router": "2.0.1",
+    "@solidjs/signals": "2.0.5",
+    "@solidjs/web": "2.0.5",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
+    "@tauri-apps/plugin-fs": "2.8.0",
+    "maplibre-gl": "6.7.0",
+    "pinyin-pro": "3.29.3",
+    "pmtiles": "4.5.0",
+    "solid-js": "2.0.5",
+    "three": "0.185.1"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "maplibre-gl": {
+      "optional": true
+    },
+    "pinyin-pro": {
+      "optional": true
+    },
+    "pmtiles": {
+      "optional": true
+    },
+    "@tauri-apps/api": {
+      "optional": true
+    },
+    "@tauri-apps/plugin-fs": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "typescript": "5.8.2",
+    "vite": "8.4.0"
+  },
+  "scripts": {
+    "build:lib": "node scripts/build-lib.mjs",
+    "pack:check": "npm pack --dry-run",
+    "build:all": "pnpm build:lib",
+    "docs:manifest": "node scripts/gen-docs-manifest.mjs",
+    "check:safety": "node scripts/check-component-safety.mjs",
+    "check:safety:changed": "node scripts/check-component-safety.mjs --changed",
+    "audit:live": "node scripts/audit-live.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
+  },
+  "description": "XM-UI · 商业级 AI 原生前端组件库｜700+ 原子与总装件 · 纯白浅色设计系统 · 零运行时 UnoCSS · 桌面/移动全端自适应（内置 MCP 与 llms.txt 契约）",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.map",
+    "docs/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://xmcore.top/xm-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xmcore/xm-ui.git",
+    "directory": "packages/frontend/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/bbgouzi123/xm-core/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "solidjs",
+    "ui",
+    "components",
+    "design-system",
+    "unocss",
+    "typescript",
+    "xmcore",
+    "组件库",
+    "设计系统",
+    "原子组件"
+  ],
+  "author": {
+    "name": "xmcore",
+    "url": "https://xmcore.top"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

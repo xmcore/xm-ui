@@ -1,0 +1,346 @@
+/* ═══ 统一黑胶唱片与全屏沉浸播放器舞台样式 (vinyl-disc.css) ═══ */
+
+.vinyl-disc-wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.vinyl-disc-container {
+  position: relative;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 尺寸变体定义 */
+.vinyl-disc-large {
+  width: 260px;
+  height: 260px;
+}
+
+.vinyl-disc-medium {
+  width: 120px;
+  height: 120px;
+}
+
+.vinyl-disc-small {
+  width: 50px;
+  height: 50px;
+}
+
+.vinyl-disc-mini {
+  width: 32px;
+  height: 32px;
+}
+
+/* 黑胶盘面外圈与同心圆声轨纹理 */
+.vinyl-outer-grooves {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      #0d0d0d 0%, #0d0d0d 30%,
+      #151515 31%, #050505 33%,
+      #181818 34%, #080808 36%,
+      #1b1b1b 37%, #0b0b0b 39%,
+      #1e1e1e 40%, #0e0e0e 42%,
+      #222222 43%, #121212 45%,
+      #252525 46%, #151515 48%,
+      #282828 49%, #181818 51%,
+      #2c2c2c 52%, #1c1c1c 54%,
+      #2f2f2f 55%, #1f1f1f 57%,
+      #323232 58%, #222222 60%,
+      #0a0a0a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 旋转动画控制 */
+.vinyl-disc-container.spinning .vinyl-outer-grooves {
+  animation: spin-disc 12s linear infinite;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes spin-disc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 盘心封面贴纸 */
+.vinyl-center-cover {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: #1a1a2e;
+  border: 1px solid #111111;
+  box-shadow: 0 0 0 1.2px #0d0d0d, 0 0 6px rgba(0, 0, 0, 0.6);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vinyl-cover-grooves-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle, rgba(0, 0, 0, 0.13) 0px, rgba(0, 0, 0, 0.13) 1px, transparent 1.5px, transparent 3px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.25) 100%);
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+.vinyl-fallback-artist-initial {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 42%;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 1;
+  letter-spacing: -0.5px;
+}
+
+.vinyl-center-hole {
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-logo-svg {
+  width: 65%;
+  height: 65%;
+  color: var(--brand-primary, #e91e63);
+  filter: drop-shadow(0 0 3px rgba(233, 30, 99, 0.6));
+}
+
+.vinyl-disc-container.is-interactive {
+  cursor: pointer;
+}
+
+.vinyl-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+  z-index: 5;
+}
+
+.vinyl-disc-container.is-interactive:hover .vinyl-play-overlay,
+.vinyl-disc-wrapper:hover .vinyl-disc-container.is-interactive .vinyl-play-overlay,
+.download-progress-ring:hover .vinyl-play-overlay,
+.vinyl-disc-container.is-interactive:active .vinyl-play-overlay {
+  opacity: 1 !important;
+  background: rgba(15, 23, 42, 0.38) !important;
+}
+
+.vinyl-play-overlay .play-icon {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc-large .vinyl-play-overlay .play-icon {
+  font-size: 2.2rem;
+}
+
+.vinyl-disc-medium .vinyl-play-overlay .play-icon {
+  font-size: 1.35rem;
+}
+
+.vinyl-disc-small .vinyl-play-overlay .play-icon {
+  font-size: 0.75rem;
+}
+
+.vinyl-disc-mini .vinyl-play-overlay .play-icon {
+  font-size: 0.65rem;
+}
+
+.vinyl-disc-container.is-interactive:hover .vinyl-play-overlay .play-icon,
+.vinyl-disc-wrapper:hover .vinyl-disc-container.is-interactive .vinyl-play-overlay .play-icon,
+.download-progress-ring:hover .vinyl-play-overlay .play-icon {
+  transform: scale(1.15);
+}
+
+/* 🌟 100% 移植 xm-music 沉浸式唱片与 3D 弧形歌词舞台 (Co-centered Stage) */
+.cover-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.disc-container {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-vinyl-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🌟 歌词同心圆环与 3D 唱片绝对定位对齐 */
+.circular-lyric-svg-wrap {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(92vw, 540px) !important;
+  height: min(92vw, 540px) !important;
+  z-index: 30 !important;
+  pointer-events: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+}
+
+.circular-lyric-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.circular-text-prev,
+.circular-text-top,
+.circular-text-next,
+.circular-text-future2,
+.circular-text-future3,
+.circular-text-future4 {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.circular-text-prev {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  fill: rgba(255, 255, 255, 0.22);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.circular-text-top {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  fill: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px var(--brand, #ff2e63);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.circular-text-next {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  fill: rgba(255, 255, 255, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.circular-text-future2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  fill: rgba(255, 255, 255, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.circular-text-future3 {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+  fill: rgba(255, 255, 255, 0.22);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.circular-text-future4 {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
+  fill: rgba(255, 255, 255, 0.10);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ═══ 一键火力全开：全库黑胶流光星轨与伴生光晕 (GPU CSS 加速) ═══ */
+@keyframes firepower-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes firepower-pulse {
+  0% { transform: scale(0.96); opacity: 0.65; }
+  100% { transform: scale(1.08); opacity: 1.0; }
+}
+
+.firepower-companion-halo {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  animation: firepower-pulse 2.4s ease-in-out infinite alternate;
+}
+
+.firepower-sparks-orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: firepower-spin 5s linear infinite;
+}

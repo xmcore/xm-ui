@@ -1,0 +1,261 @@
+/* ═══ 全生态统一沉浸式滚动条 (Scrollbar.css) ═══
+ * 对齐音乐播放器顶级体验：
+ * 1. 鼠标移到滚动条热区位置才平滑浮现，移开后平滑隐形；
+ * 2. 拖拽与内容滚动时实时跟手响应；
+ * 3. 浅色模式温润高级半透，暗色/沉浸模式流光白化自适应。
+ */
+
+/* ── 0. 全局原生 WebKit 滚动条沉浸兜底（对齐音乐播放器流光体验，杜绝系统粗灰原生条破坏沉浸感） ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+  background: transparent !important;
+}
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border-radius: 99px !important;
+  transition: background 0.2s ease !important;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.38) !important;
+}
+:root[data-theme='dark'] *:hover::-webkit-scrollbar-thumb,
+.dark *:hover::-webkit-scrollbar-thumb,
+.immersive-mode *:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:hover,
+.immersive-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.40) !important;
+}
+
+/* ── 1. 原生 WebKit 滚动条兜底美化（杜绝 Windows 默认 17px 灰色系统丑条） ── */
+.xm-scrollbar::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.xm-scrollbar::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.xm-scrollbar::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s ease;
+}
+.xm-scrollbar::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme='dark'] .xm-scrollbar::-webkit-scrollbar-thumb,
+.dark .xm-scrollbar::-webkit-scrollbar-thumb,
+.immersive-mode .xm-scrollbar::-webkit-scrollbar-thumb,
+:root[data-theme='dark'] .custom-scrollbar::-webkit-scrollbar-thumb,
+.dark .custom-scrollbar::-webkit-scrollbar-thumb,
+.immersive-mode .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+:root[data-theme='dark'] .xm-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark .xm-scrollbar::-webkit-scrollbar-thumb:hover,
+.immersive-mode .xm-scrollbar::-webkit-scrollbar-thumb:hover,
+:root[data-theme='dark'] .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.immersive-mode .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.40) !important;
+}
+
+.xm-scrollbar::-webkit-scrollbar-corner,
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+.xm-scrollbar {
+  overflow-anchor: none !important;
+  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+  scrollbar-width: thin;
+}
+.xm-scrollbar-steady {
+  scrollbar-color: rgba(0, 0, 0, 0.32) rgba(0, 0, 0, 0.06) !important;
+  scrollbar-gutter: stable;
+}
+.xm-scrollbar-steady::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28) !important;
+}
+.xm-scrollbar-steady::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+:root[data-theme='dark'] .xm-scrollbar-steady,
+.dark .xm-scrollbar-steady {
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.08) !important;
+}
+:root[data-theme='dark'] .xm-scrollbar-steady::-webkit-scrollbar-thumb,
+.dark .xm-scrollbar-steady::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32) !important;
+}
+
+/* ── 2. 隐藏自定义视口中的原生滚动条 ── */
+.custom-scrollbar-viewport {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overflow-anchor: none !important;
+}
+.custom-scrollbar-viewport::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ── 3. 自定义沉浸式垂直滚动轨 ── */
+.custom-scrollbar-track-y {
+  position: absolute;
+  right: 0px;
+  top: var(--scrollbar-track-top, 3px);
+  bottom: var(--scrollbar-track-bottom, 3px);
+  width: 12px; /* 舒适的鼠标悬浮感应热区 */
+  z-index: 50;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* 仅在鼠标悬浮移入轨道位置、或正在拖拽滚动时平滑浮现，平时完全隐藏 */
+.custom-scrollbar-track-y.visible,
+.custom-scrollbar-track-y:hover {
+  opacity: 1;
+}
+/* 弹窗/配置列表等：轨道与滑块常驻，避免滚完找不到拖动条 */
+.custom-scrollbar-track-y.steady {
+  opacity: 1;
+}
+.custom-scrollbar-track-y.steady .custom-scrollbar-thumb-y {
+  background: rgba(0, 0, 0, 0.28);
+}
+:root[data-theme='dark'] .custom-scrollbar-track-y.steady .custom-scrollbar-thumb-y,
+.dark .custom-scrollbar-track-y.steady .custom-scrollbar-thumb-y {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* ── 4. 自定义垂直滚动滑块 ── */
+.custom-scrollbar-thumb-y {
+  position: absolute;
+  right: 2px;
+  width: 6px;
+  border-radius: 99px;
+  cursor: grab;
+  background: rgba(0, 0, 0, 0.22);
+  transition: width 0.2s ease, right 0.2s ease, background-color 0.2s ease;
+}
+.custom-scrollbar-track-y:hover .custom-scrollbar-thumb-y,
+.custom-scrollbar-thumb-y:hover {
+  width: 8px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.42);
+}
+.custom-scrollbar-thumb-y.active,
+.custom-scrollbar-thumb-y:active {
+  width: 8px;
+  right: 2px;
+  cursor: grabbing;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+/* 暗色模式与沉浸式模式下自适应白化流光质感 */
+:root[data-theme='dark'] .custom-scrollbar-thumb-y,
+.dark .custom-scrollbar-thumb-y,
+.immersive-mode .custom-scrollbar-thumb-y {
+  background: rgba(255, 255, 255, 0.22);
+}
+:root[data-theme='dark'] .custom-scrollbar-track-y:hover .custom-scrollbar-thumb-y,
+.dark .custom-scrollbar-track-y:hover .custom-scrollbar-thumb-y,
+.immersive-mode .custom-scrollbar-track-y:hover .custom-scrollbar-thumb-y,
+:root[data-theme='dark'] .custom-scrollbar-thumb-y:hover,
+.dark .custom-scrollbar-thumb-y:hover,
+.immersive-mode .custom-scrollbar-thumb-y:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+:root[data-theme='dark'] .custom-scrollbar-thumb-y.active,
+.dark .custom-scrollbar-thumb-y.active,
+.immersive-mode .custom-scrollbar-thumb-y.active,
+:root[data-theme='dark'] .custom-scrollbar-thumb-y:active,
+.dark .custom-scrollbar-thumb-y:active,
+.immersive-mode .custom-scrollbar-thumb-y:active {
+  background: rgba(255, 255, 255, 0.68);
+}
+
+/* ── 5. 自定义沉浸式水平滚动轨 ── */
+.custom-scrollbar-track-x {
+  position: absolute;
+  bottom: 0px;
+  left: var(--scrollbar-track-left, 3px);
+  right: var(--scrollbar-track-right, 3px);
+  height: 12px;
+  z-index: 50;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-scrollbar-track-x.visible,
+.custom-scrollbar-track-x:hover {
+  opacity: 1;
+}
+
+/* ── 6. 自定义水平滚动滑块 ── */
+.custom-scrollbar-thumb-x {
+  position: absolute;
+  bottom: 2px;
+  height: 6px;
+  border-radius: 99px;
+  cursor: grab;
+  background: rgba(0, 0, 0, 0.22);
+  transition: height 0.2s ease, bottom 0.2s ease, background-color 0.2s ease;
+}
+.custom-scrollbar-track-x:hover .custom-scrollbar-thumb-x,
+.custom-scrollbar-thumb-x:hover {
+  height: 8px;
+  bottom: 2px;
+  background: rgba(0, 0, 0, 0.42);
+}
+.custom-scrollbar-thumb-x.active,
+.custom-scrollbar-thumb-x:active {
+  height: 8px;
+  bottom: 2px;
+  cursor: grabbing;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+:root[data-theme='dark'] .custom-scrollbar-thumb-x,
+.dark .custom-scrollbar-thumb-x,
+.immersive-mode .custom-scrollbar-thumb-x {
+  background: rgba(255, 255, 255, 0.22);
+}
+:root[data-theme='dark'] .custom-scrollbar-track-x:hover .custom-scrollbar-thumb-x,
+.dark .custom-scrollbar-track-x:hover .custom-scrollbar-thumb-x,
+.immersive-mode .custom-scrollbar-track-x:hover .custom-scrollbar-thumb-x,
+:root[data-theme='dark'] .custom-scrollbar-thumb-x:hover,
+.dark .custom-scrollbar-thumb-x:hover,
+.immersive-mode .custom-scrollbar-thumb-x:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+:root[data-theme='dark'] .custom-scrollbar-thumb-x.active,
+.dark .custom-scrollbar-thumb-x.active,
+.immersive-mode .custom-scrollbar-thumb-x.active,
+:root[data-theme='dark'] .custom-scrollbar-thumb-x:active,
+.dark .custom-scrollbar-thumb-x:active,
+.immersive-mode .custom-scrollbar-thumb-x:active {
+  background: rgba(255, 255, 255, 0.68);
+}

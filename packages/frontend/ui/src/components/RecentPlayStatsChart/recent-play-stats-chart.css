@@ -1,0 +1,158 @@
+/* ==========================================================================
+   最近播放频次排行领奖台 (RecentPlayStatsChart) 样式
+   ========================================================================== */
+.recent-podium-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: visible !important;
+  margin-top: 0;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.recent-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible !important;
+  background: transparent;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  height: 184px;
+  display: flex;
+  align-items: center !important;
+  justify-content: flex-start;
+  margin-top: -6px;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.recent-scroll-wrap::-webkit-scrollbar,
+.recent-podium-container::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+  transition: opacity 0.22s ease;
+  transform-origin: center center;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.podium-ring-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.podium-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  padding-bottom: 1px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.podium-badge-1st {
+  background: rgba(0, 229, 255, 0.12);
+  color: #00e5ff;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.podium-badge-2nd {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.podium-badge-3rd {
+  background: rgba(167, 139, 250, 0.12);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.podium-badge-other {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.podium-track-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 86px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  margin-top: 2px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  user-select: none;
+}
+
+.podium-track-artist {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #00e5ff;
+  opacity: 0.88;
+  max-width: 86px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .podium-track-title,
+  .podium-track-artist {
+    display: none !important;
+  }
+  .recent-scroll-wrap {
+    height: 150px;
+  }
+}
+
+.podium-flow-line-bg {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.podium-flow-line-laser {
+  stroke: url(#podium-laser-grad);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.8));
+}

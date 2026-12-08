@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════
+ * Carousel3D — 3D 透视轮播原子组件样式 V3
+ *
+ * 命名空间: xm-c3d-* / xm-carousel3d
+ * 品牌色由 CSS 变量 --c3d-brand 注入
+ * 面板高度由 CSS 变量 --c3d-height 注入
+ * ═══════════════════════════════════════ */
+
+.xm-carousel3d {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+/* 视窗 — 包含左右箭头 + 3D 舞台，也是手势监听区 */
+.xm-c3d-viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  touch-action: pan-y;
+}
+
+/* 3D 舞台区域 */
+.xm-c3d-stage {
+  position: relative;
+  flex: 1;
+  height: var(--c3d-height, 260px);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* 面板 — 实心背景实现物理遮挡 */
+.xm-c3d-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter, background;
+  background: var(--bg-elevated, #fff);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.xm-c3d-slide.xm-c3d-dragging {
+  transition: transform 0.15s ease-out;
+}
+
+/* ━━━ 真 3D 空间坐标 ━━━ */
+.xm-c3d-center {
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  opacity: 1;
+  z-index: 3;
+}
+.xm-c3d-left {
+  transform: translate3d(-65%, 0, -180px) rotateY(30deg);
+  opacity: 0.5;
+  z-index: 1;
+  pointer-events: none;
+  filter: brightness(0.65);
+}
+.xm-c3d-right {
+  transform: translate3d(65%, 0, -180px) rotateY(-30deg);
+  opacity: 0.5;
+  z-index: 1;
+  pointer-events: none;
+  filter: brightness(0.65);
+}
+.xm-c3d-hidden {
+  transform: translate3d(0, 0, -400px) rotateY(180deg);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 左右箭头 */
+.xm-c3d-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10;
+  color: var(--text-muted, #999);
+}
+.xm-carousel3d:hover .xm-c3d-arrow {
+  opacity: 0.7;
+}
+.xm-c3d-arrow:hover {
+  opacity: 1 !important;
+  background: var(--c3d-brand, #1DDDCB);
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 2px 8px rgba(29,221,203,0.3);
+}
+.xm-c3d-arrow-left { left: -14px; }
+.xm-c3d-arrow-right { right: -14px; }
+
+/* 箭头 SVG */
+.xm-c3d-arrow svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 底部圆点 */
+.xm-c3d-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.xm-c3d-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border, #ddd);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  flex: 0 0 auto;
+  transition: all 0.3s ease;
+}
+.xm-c3d-dot-active {
+  background: var(--c3d-brand, #1DDDCB);
+  transform: scale(1.08);
+}
+.xm-c3d-dot-active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c3d-brand, #1DDDCB);
+  opacity: 0.45;
+  pointer-events: none;
+}

@@ -1,0 +1,43 @@
+@keyframes sphereFlowLeft {
+  0% { opacity: 0.2; transform: translateX(8px); }
+  50% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0.2; transform: translateX(-8px); }
+}
+
+@keyframes sphereFlowRight {
+  0% { opacity: 0.2; transform: translateX(-8px); }
+  50% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0.2; transform: translateX(8px); }
+}
+
+@keyframes sphereFlowUp {
+  0% { opacity: 0.2; transform: translateY(8px); }
+  50% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.2; transform: translateY(-8px); }
+}
+
+@keyframes sphereFlowDown {
+  0% { opacity: 0.2; transform: translateY(-8px); }
+  50% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.2; transform: translateY(8px); }
+}
+
+.sphere-flow-left {
+  animation: sphereFlowLeft 1.2s infinite ease-in-out;
+}
+
+.sphere-flow-right {
+  animation: sphereFlowRight 1.2s infinite ease-in-out;
+}
+
+.sphere-flow-up {
+  animation: sphereFlowUp 1.2s infinite ease-in-out;
+}
+
+.sphere-flow-down {
+  animation: sphereFlowDown 1.2s infinite ease-in-out;
+}
+
+.sphere-dragging .sphere-card {
+  pointer-events: none;
+}

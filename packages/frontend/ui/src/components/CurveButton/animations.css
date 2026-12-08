@@ -1,0 +1,75 @@
+/* 动态流光路径 */
+.flow-path {
+  stroke-dasharray: 180 820;
+  stroke-dashoffset: 1000;
+  animation: flow-dash-common 4s linear infinite;
+  opacity: 0.3;
+  stroke-width: 3.5px;
+  transition: opacity 0.3s, stroke-width 0.3s;
+}
+@keyframes flow-dash-common {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.action-curve-btn:hover .flow-path {
+  stroke-dasharray: 1000 0 !important;
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+  opacity: 0.85 !important;
+  stroke-width: 4.5px !important;
+}
+
+.active-mode-btn .flow-path {
+  opacity: 1 !important;
+  stroke-width: 5px !important;
+  stroke-dasharray: 280 20 !important;
+  animation: flow-active-dash 2s linear infinite !important;
+}
+@keyframes flow-active-dash {
+  0% { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Z-shape 入场动画定义 */
+.action-row-left {
+  transform: translate(-56px, 0) rotate(-45deg);
+  opacity: 0;
+  animation: rotate-slide-in-left-common 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards, rotate-float-left-common 3.5s ease-in-out infinite alternate;
+}
+@keyframes rotate-slide-in-left-common {
+  0% { opacity: 0; transform: translate(-156px, 100px) rotate(-45deg); }
+  100% { opacity: 1; transform: translate(-56px, 0) rotate(-45deg); }
+}
+@keyframes rotate-float-left-common {
+  0% { transform: translate(-56px, 0) rotate(-45deg); }
+  100% { transform: translate(-52px, -4px) rotate(-45deg); }
+}
+
+.action-row-right {
+  transform: translate(56px, 0) rotate(-45deg);
+  opacity: 0;
+  animation: rotate-slide-in-right-common 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards, rotate-float-right-common 3.5s ease-in-out infinite alternate;
+}
+@keyframes rotate-slide-in-right-common {
+  0% { opacity: 0; transform: translate(156px, -100px) rotate(-45deg); }
+  100% { opacity: 1; transform: translate(56px, 0) rotate(-45deg); }
+}
+@keyframes rotate-float-right-common {
+  0% { transform: translate(56px, 0) rotate(-45deg); }
+  100% { transform: translate(52px, 4px) rotate(-45deg); }
+}
+
+.action-row-center {
+  transform: translate(0, 0) rotate(-45deg);
+  opacity: 0;
+  animation: rotate-slide-in-center-common 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards, rotate-float-center-common 3.5s ease-in-out infinite alternate;
+}
+@keyframes rotate-slide-in-center-common {
+  0% { opacity: 0; transform: translate(0, 50px) rotate(-45deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(-45deg); }
+}
+@keyframes rotate-float-center-common {
+  0% { transform: translate(0, 0) rotate(-45deg); }
+  100% { transform: translate(0, -3px) rotate(-45deg); }
+}

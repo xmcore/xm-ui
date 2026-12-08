@@ -1,0 +1,149 @@
+﻿/* ==========================================================================
+   3D 交互黑胶星系罗盘组件样式 (artist-stats-chart.css)
+   ========================================================================== */
+
+.vinyl-constellation-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 110px;
+  max-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  /* 🌟 左右两端边缘柔和渐隐遮罩：彻底解决碟片在边界处被生硬直角切平的痛点 🌟 */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
+  user-select: none;
+  cursor: grab;
+  perspective: 1000px;
+  touch-action: none;
+}
+
+.vinyl-constellation-container:active {
+  cursor: grabbing;
+}
+
+.orbit-ellipse-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1.5;
+  transition: stroke 0.3s ease;
+}
+
+.orbit-connect-line {
+  fill: none;
+  stroke: url(#constellation-laser-grad);
+  stroke-width: 2.0px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 0.3s ease;
+}
+
+.vinyl-constellation-container:hover .orbit-connect-line {
+  stroke-width: 2.5px;
+}
+
+.orbit-line-node-dot {
+  transition: r 0.25s ease, fill 0.25s ease;
+}
+
+.orbit-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.25s ease,
+              filter 0.25s ease;
+}
+
+.orbit-disc-roll-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 彻底移除唱片后方弥漫的阴影背景与渐变发光晕斑，还原本真通透与背景的纯净融合 */
+.orbit-node-center {
+  filter: none !important;
+}
+
+.orbit-node-active {
+  filter: none !important;
+}
+
+/* 悬停反馈纯 CSS，避免 Solid 逐帧重渲染 */
+.orbit-node:hover {
+  filter: brightness(1.06);
+}
+.orbit-node:hover .orbit-disc-roll-wrapper {
+  transform: scale(1.06);
+}
+.orbit-node:hover .orbit-artist-tag.orbit-artist-tag-hidden {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* 消除黑胶外圈外投射扩散大阴影，保持通透无噪点 */
+.vinyl-constellation-container .vinyl-outer-grooves {
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.1) !important;
+}
+
+.orbit-artist-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(12, 16, 26, 0.94);
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 4px;
+  pointer-events: auto;
+  max-width: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(0);
+}
+
+.orbit-artist-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 72px;
+  display: inline-block;
+}
+
+.orbit-artist-count {
+  flex-shrink: 0;
+  margin-left: 2px;
+  opacity: 0.85;
+  font-size: 9px;
+  color: #00e5ff;
+}
+
+.orbit-artist-tag-hidden {
+  opacity: 0 !important;
+  transform: translateY(-4px) scale(0.85) !important;
+  pointer-events: none !important;
+}
+
+.orbit-node:hover .orbit-artist-tag,
+.orbit-node-active .orbit-artist-tag {
+  color: #ffffff;
+  background: rgba(0, 229, 255, 0.28);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  transform: translateY(2px) scale(1.05);
+  opacity: 1 !important;
+}

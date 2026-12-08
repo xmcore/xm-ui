@@ -1,0 +1,25 @@
+/* ═══ 长按拖到桌面：抬起提示与窗口内占位 ═══ */
+.vinyl-disc-wrapper.is-detach-armed {
+  z-index: 60;
+  cursor: grabbing;
+}
+
+/* 抬起比例必须等于 detachLift.ts 的 DETACH_LIFT_SCALE。
+   不用 filter：WebView2 里 filter 与平移叠在一起时，盘心 background 封面会在鼠标一动后丢失。 */
+.vinyl-disc-wrapper.is-detach-armed .vinyl-disc-container {
+  scale: 1.06;
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(var(--brand-rgb, 225, 29, 72), 0.55);
+  transition: scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease;
+}
+
+.vinyl-disc-wrapper.is-detach-armed .vinyl-cover-grooves-overlay {
+  mix-blend-mode: normal;
+}
+
+/* 叠加层窗口经常不刷新 CSS :hover，用指针进入态把播放图标亮出来 */
+.xm-vinyl-hit.is-hot .vinyl-play-overlay {
+  opacity: 1 !important;
+  background: rgba(15, 23, 42, 0.38) !important;
+}
+
+

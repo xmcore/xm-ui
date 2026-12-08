@@ -1,0 +1,19 @@
+{
+  "name": "@xmcore/tokens",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./css": "./src/tokens.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xmcore/xm-ui.git",
+    "directory": "packages/frontend/tokens"
+  }
+}

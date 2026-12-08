@@ -1,0 +1,10 @@
+{
+  "name": "xm-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xmcore/xm-ui.git"
+  }
+}

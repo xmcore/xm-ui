@@ -1,0 +1,16 @@
+# FormField
+
+- 分类：表单输入
+- 源码：`src/components/Form/FormField.tsx`
+
+```ts
+import { FormField } from '@xmcore/ui'
+```
+
+| Prop | Type | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | 是 | 字段名（对应 Form values 的 key） |
+| `label` | `string \| JSX.Element` | 否 | 标签 |
+| `description` | `string \| JSX.Element` | 否 | 辅助描述 |
+| `required` | `boolean` | 否 | 必填标记 |
+| `component` | `C` | 是 | 渲染的控件组件 |

@@ -1,0 +1,126 @@
+{
+  "avatar_child.png": {
+    "md5": "cae18cea9a5b4eb1bdf7d950fad329b1",
+    "url": "/api/xm-oss/api/v1/oss/public/files/39614649-5eed-42ec-abe1-d57aefc912e1/redirect"
+  },
+  "avatar_custom.png": {
+    "md5": "cf5c36779644a47627518d426ad65244",
+    "url": "/api/xm-oss/api/v1/oss/public/files/f9b13597-1ef6-4b45-a23d-ab7f90aa04e8/redirect"
+  },
+  "avatar_dialect.png": {
+    "md5": "745400ac8e342925d0277419390023f6",
+    "url": "/api/xm-oss/api/v1/oss/public/files/405246f8-7f72-444e-87d0-143a5ab796d6/redirect"
+  },
+  "avatar_female_service.png": {
+    "md5": "9e7b6fb5046cf1b5952409cfa6390901",
+    "url": "/api/xm-oss/api/v1/oss/public/files/05de7ec6-cc91-48ef-ae95-8d1ccf1a2d9a/redirect"
+  },
+  "avatar_male_pro.png": {
+    "md5": "6206729082ced5a251f2339924b9bcff",
+    "url": "/api/xm-oss/api/v1/oss/public/files/0b59ab71-b7ea-427b-ba1c-64ef076b95d2/redirect"
+  },
+  "voice_hiugaai.png": {
+    "md5": "5c08fe31f994ab197f420898558542da",
+    "url": "/api/xm-oss/api/v1/oss/public/files/8ab218b1-a794-4988-97ba-d846d7d9ccb1/redirect"
+  },
+  "voice_hiugaai_dial.png": {
+    "md5": "62dfe469cf6e10d56a0edab010b3eaf5",
+    "url": "/api/xm-oss/api/v1/oss/public/files/3f3db158-6d63-4e23-9771-892e7313d70e/redirect"
+  },
+  "voice_hiumaan.png": {
+    "md5": "56f412b32b1be5c2ad4189952cd9653d",
+    "url": "/api/xm-oss/api/v1/oss/public/files/fb2a473b-8610-47ae-b117-7b4cb50b682f/redirect"
+  },
+  "voice_hsiaochen.png": {
+    "md5": "0d2720d5ca355292e14acf8fea086f69",
+    "url": "/api/xm-oss/api/v1/oss/public/files/50ac858f-6c15-406c-b274-a65122c5bbc9/redirect"
+  },
+  "voice_hsiaochen_dial.png": {
+    "md5": "ae74e76b0706578b6b08d0910382f3eb",
+    "url": "/api/xm-oss/api/v1/oss/public/files/dfde5b9e-ce1d-4388-8f66-a5a536406647/redirect"
+  },
+  "voice_hsiaoyu.png": {
+    "md5": "819254fa6e730b822287877ba23096dc",
+    "url": "/api/xm-oss/api/v1/oss/public/files/3a3168f4-a1fe-4fd3-8b83-7c0b45c39063/redirect"
+  },
+  "voice_sichuan_yunxi.png": {
+    "md5": "4397fd23863d2a999294ec6ee2eecec7",
+    "url": "/api/xm-oss/api/v1/oss/public/files/ed19adfa-b5fe-41d9-9775-732e6adc136c/redirect"
+  },
+  "voice_sichuan_yunxi_dial.png": {
+    "md5": "b35b00a993574d208374981ef9b1e256",
+    "url": "/api/xm-oss/api/v1/oss/public/files/6192024b-b01a-49bb-a826-3b5ac852d18b/redirect"
+  },
+  "voice_wanlung.png": {
+    "md5": "8cd67bf0fac0ad2169648a3a06d2b706",
+    "url": "/api/xm-oss/api/v1/oss/public/files/aaec462b-ad1c-436f-95f3-42b9bca9fbc6/redirect"
+  },
+  "voice_xiaobei.png": {
+    "md5": "a9ccab7b74ad24f8edbfef8c45ef0193",
+    "url": "/api/xm-oss/api/v1/oss/public/files/4dc4d91d-c80d-468d-8bde-c75fa25698af/redirect"
+  },
+  "voice_xiaobei_dial.png": {
+    "md5": "aeec14e2a95d5da3039f700c6d2b4a4b",
+    "url": "/api/xm-oss/api/v1/oss/public/files/0e2eaa08-77e3-4091-9a30-cfa6cd47311f/redirect"
+  },
+  "voice_xiaochen.png": {
+    "md5": "911b16e8e674604d41fb81c134eec77b",
+    "url": "/api/xm-oss/api/v1/oss/public/files/fc98e4fe-41b2-49c0-be58-0fe6713b0474/redirect"
+  },
+  "voice_xiaohan.png": {
+    "md5": "bc282d5cad1a95352b4006e338b2539b",
+    "url": "/api/xm-oss/api/v1/oss/public/files/a13a926a-c1ed-42c4-b0c5-e4291a07d6ed/redirect"
+  },
+  "voice_xiaomo.png": {
+    "md5": "901f1125b3f00ce5791a5a66a956f4a6",
+    "url": "/api/xm-oss/api/v1/oss/public/files/bfc9aaec-2428-47cc-a98d-1508c70f8046/redirect"
+  },
+  "voice_xiaoni.png": {
+    "md5": "6bcbd655cc78a747bd027ed977d458d2",
+    "url": "/api/xm-oss/api/v1/oss/public/files/8e573403-edab-439a-ba9c-627dadd0c8d4/redirect"
+  },
+  "voice_xiaoqi.png": {
+    "md5": "5f4a92c5958608ec226b834933fb5d5c",
+    "url": "/api/xm-oss/api/v1/oss/public/files/0dd469bf-7acb-4338-8258-e15df8cdd12b/redirect"
+  },
+  "voice_xiaorui.png": {
+    "md5": "daae53b4bad5d5783ab6b10137eeb4ff",
+    "url": "/api/xm-oss/api/v1/oss/public/files/02944609-8234-4bdd-914d-ee8d0789b42f/redirect"
+  },
+  "voice_xiaoshuang.png": {
+    "md5": "44ebfb27a6745d8a3a82b9cf1e0b37f7",
+    "url": "/api/xm-oss/api/v1/oss/public/files/5f0b3f8f-d4e9-4e7e-bffc-8e67a13d46d9/redirect"
+  },
+  "voice_xiaoxiao.png": {
+    "md5": "971efba8902b63805fee992b6cebbc1e",
+    "url": "/api/xm-oss/api/v1/oss/public/files/bae154cd-d595-490f-9d39-5c3e3a3467ea/redirect"
+  },
+  "voice_xiaoxuan.png": {
+    "md5": "464b178716f4be51716ffb36db4c8960",
+    "url": "/api/xm-oss/api/v1/oss/public/files/76368ad3-09ad-455c-b2b5-98af448a6299/redirect"
+  },
+  "voice_xiaoyi.png": {
+    "md5": "00c823aa0c41498576e0699a8a84190c",
+    "url": "/api/xm-oss/api/v1/oss/public/files/e1276d2d-ceb0-44b7-9a68-3555408d5dc4/redirect"
+  },
+  "voice_yunjhe.png": {
+    "md5": "c6e881cda8091c98c10b9e3112e879f9",
+    "url": "/api/xm-oss/api/v1/oss/public/files/48e03a5b-04b0-47c9-86ba-c1b9562a750e/redirect"
+  },
+  "voice_yunjian.png": {
+    "md5": "ef2f4cfe309cb0533f92956a59d27f06",
+    "url": "/api/xm-oss/api/v1/oss/public/files/90d79ba4-b2ef-4824-acd7-76a44d28934c/redirect"
+  },
+  "voice_yunxi.png": {
+    "md5": "057c0e63841451f6cda1203783ffed01",
+    "url": "/api/xm-oss/api/v1/oss/public/files/d11e69b4-444f-4f2d-a4ad-fd3cfcf8f531/redirect"
+  },
+  "voice_yunxiang.png": {
+    "md5": "6076ae4d0137b6b0bc486338f7b794b6",
+    "url": "/api/xm-oss/api/v1/oss/public/files/5348b672-fc62-4892-848f-1a239fb5d0e2/redirect"
+  },
+  "voice_yunyang.png": {
+    "md5": "5f4979484e6eae71a820a7a29b0c3f4e",
+    "url": "/api/xm-oss/api/v1/oss/public/files/417f15ae-02f6-4bd6-bd90-b5dbc65adbbc/redirect"
+  }
+}

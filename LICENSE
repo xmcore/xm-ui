@@ -1,0 +1,46 @@
+# ═══════════════════════════════════════════════════════════
+# 星码UI (xm-ui) — 基础组件
+# ═══════════════════════════════════════════════════════════
+#
+# MIT License
+#
+# Copyright (c) 2026 星码行空 (xmcore)
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+# 商业组件附加条款 (Commercial Components Addendum)
+
+本仓库中标记为 Pro 级别的组件（文件或目录名含 "Pro" 前缀，如 ProTable、
+ProDataView、ProCardGrid、ProFilter 等）适用以下附加条款：
+
+1. **个人与开源项目**：可在 MIT 条款下免费使用。
+
+2. **商业使用**：
+   - 年营收低于 100 万元人民币的企业或团队：可在 MIT 条款下免费使用；
+   - 年营收超过 100 万元人民币的企业：需购买商业授权。
+
+3. **禁止行为**：不得将 Pro 组件作为独立产品或组件库对外销售。
+
+4. **商业授权咨询**：https://xmcore.top/xm-ui/license
+
+## 免责声明
+
+星码行空保留对上述条款的最终解释权与调整权。

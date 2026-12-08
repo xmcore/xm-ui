@@ -1,0 +1,15 @@
+.video-card-detach-slot {
+  position: relative;
+}
+
+.video-card-detach-slot.is-detach-armed {
+  z-index: 60;
+  cursor: grabbing;
+}
+
+.video-card-detach-slot.is-detach-armed > .video-card {
+  scale: 1.03;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+  box-shadow: 0 0 0 2px rgba(var(--brand-rgb, 7, 193, 96), 0.45);
+  transition: scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.16s ease, box-shadow 0.16s ease;
+}

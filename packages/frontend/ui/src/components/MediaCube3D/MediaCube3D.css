@@ -1,0 +1,131 @@
+/**
+ * MediaCube3D.css — 3D 立体魔方视听视效与空间变换层
+ */
+
+.xm-media-cube-stage {
+  perspective: var(--cube-perspective, 1200px);
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+}
+
+.xm-media-cube-wrapper {
+  transform-style: preserve-3d;
+  position: relative;
+  width: var(--cube-size, 280px);
+  height: var(--cube-size, 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease-out;
+}
+
+.xm-media-cube-body {
+  transform-style: preserve-3d;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+/* ════ 六个面的立体空间矩阵锚定 ════ */
+.xm-cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  backface-visibility: visible;
+  border-radius: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: none;
+  transition: box-shadow 0.3s ease;
+}
+
+/* 正面（微重叠消除棱缝，非圆角避免转角露白） */
+.xm-cube-face-front {
+  transform: translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 背面 */
+.xm-cube-face-back {
+  transform: rotateY(180deg) translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 右面 */
+.xm-cube-face-right {
+  transform: rotateY(90deg) translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 左面 */
+.xm-cube-face-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 顶面 */
+.xm-cube-face-top {
+  transform: rotateX(90deg) translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 底面 */
+.xm-cube-face-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube-size, 280px) / 2 - 0.5px));
+}
+
+/* 可选：显式开启面描边时使用（默认关闭） */
+.xm-cube-face-glow {
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.08),
+    inset 0 0 8px var(--cube-glow-color, rgba(225, 29, 72, 0.25));
+  border: none;
+}
+
+/* 棱角发光点 */
+.xm-cube-corner-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff, 0 0 16px var(--cube-glow-color, #e11d48);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ════ 底部悬浮投影与全息旋转光环 ════ */
+.xm-cube-pedestal {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  width: calc(var(--cube-size, 280px) * 1.35);
+  height: 48px;
+  transform: translateX(-50%) rotateX(75deg);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--cube-glow-color, rgba(225, 29, 72, 0.4)) 0%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(12px);
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+  z-index: 0;
+}
+
+.xm-cube-pedestal-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--cube-glow-color, rgba(225, 29, 72, 0.6));
+  animation: xmPedestalSpin 24s linear infinite;
+  box-shadow: 0 0 15px var(--cube-glow-color, rgba(225, 29, 72, 0.35));
+}
+
+@keyframes xmPedestalSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

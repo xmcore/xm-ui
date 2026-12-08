@@ -1,0 +1,30 @@
+{
+  "name": "@xmcore/theme",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@xmcore/tokens": "workspace:*",
+    "@unocss/reset": "66.9.2"
+  },
+  "peerDependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "peerDependenciesMeta": {
+    "@tauri-apps/api": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xmcore/xm-ui.git",
+    "directory": "packages/frontend/theme"
+  }
+}

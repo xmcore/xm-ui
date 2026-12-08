@@ -1,0 +1,250 @@
+.xm-select-trigger {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-control, 10px);
+  border: 1px solid var(--border, #e5e7eb);
+  background: var(--bg-input, var(--bg-card, #fff));
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+.xm-select-size-xs { height: 26px !important; min-height: 26px !important; font-size: 11px; border-radius: 6px !important; padding: 0 8px; }
+.xm-select-size-sm { height: 32px !important; min-height: 32px !important; font-size: 12px; border-radius: 8px !important; padding: 0 10px; }
+.xm-select-size-md { height: 36px !important; min-height: 36px !important; font-size: 13px; border-radius: 10px !important; padding: 0 12px; }
+.xm-select-size-lg { height: 42px !important; min-height: 42px !important; font-size: 14px; border-radius: 12px !important; padding: 0 14px; }
+.xm-select-trigger:hover:not(.xm-select-disabled) {
+  border-color: var(--border-active, var(--border));
+  background: var(--bg-hover);
+}
+.xm-select-open {
+  border-color: var(--product-brand, #1296DB) !important;
+  box-shadow: inset 0 0 0 1px var(--product-brand, #1296DB);
+}
+.xm-select-error {
+  border-color: var(--danger, #ef4444) !important;
+}
+.xm-select-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.xm-select-combobox-input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text-primary, #1f2937) !important;
+  outline: none !important;
+  cursor: text;
+}
+.xm-select-combobox-input::placeholder {
+  color: var(--text-muted, #9ca3af) !important;
+  font-weight: 400;
+}
+.dark .xm-select-combobox-input {
+  color: #ffffff !important;
+}
+.dark .xm-select-combobox-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+.xm-select-chevron-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 4px 2px 4px 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted, #6b7280);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.xm-select-chevron-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+.xm-select-chevron-btn svg {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+/* Glassmorphism Select Trigger */
+.xm-select-trigger.xm-select-glass {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: saturate(180%) blur(16px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+.xm-select-trigger.xm-select-glass:hover:not(.xm-select-disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+.xm-select-trigger.xm-select-glass span {
+  color: #ffffff !important;
+}
+.xm-select-trigger.xm-select-glass svg {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+.xm-select-trigger.xm-select-glass .xm-select-combobox-input {
+  color: #ffffff !important;
+}
+.xm-select-trigger.xm-select-glass .xm-select-combobox-input::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* 🚀 下拉菜单 Popover 浮层容器（纯净浅色白底，彻底消除 WebView2 阴影降级实心黑灰底块与圆角黑角） */
+.xm-select-dropdown-portal {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: none !important;
+}
+
+.xm-select-dropdown {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  color: var(--text-primary, #0f172a) !important;
+  padding: 4px !important;
+  overflow: hidden !important;
+}
+
+.xm-select-glass-panel {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
+.xm-select-option {
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #1e293b) !important;
+  background: transparent;
+  border: none;
+  border-radius: 8px !important;
+  margin-bottom: 0 !important;
+  cursor: pointer;
+  transition: all 0.15s ease !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  height: 36px;
+}
+.xm-select-virtual-row {
+  overflow: hidden;
+}
+.xm-select-option > div:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.xm-select-option:hover:not(.xm-select-option-disabled) {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--text-primary, #0f172a) !important;
+}
+
+.xm-select-option-active {
+  background: rgba(var(--brand-rgb, 18, 150, 219), 0.12) !important;
+  color: var(--brand, #1296DB) !important;
+  font-weight: 700 !important;
+}
+
+.xm-select-option-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* 滚动条美化 */
+.xm-select-options-scroll {
+  background: transparent !important;
+  overflow-anchor: none;
+}
+
+.xm-select-options-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.xm-select-options-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.xm-select-options-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+}
+.xm-select-options-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.xm-select-empty {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted, #9ca3af);
+  background: transparent !important;
+  user-select: none;
+}
+.dark .xm-select-empty,
+.xm-select-glass-dropdown .xm-select-empty {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* 沉浸表面：透明毛玻璃。只在 useGlass() 为真时挂上，默认浅色实底不走这条。 */
+body .xm-select-dropdown-portal .xm-select-dropdown.xm-select-glass-dropdown {
+  background: rgba(15, 18, 28, 0.45) !important;
+  background-color: rgba(15, 18, 28, 0.45) !important;
+  backdrop-filter: saturate(160%) blur(24px) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  color: #ffffff !important;
+}
+.xm-select-dropdown.xm-select-glass-dropdown .xm-select-option {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+.xm-select-dropdown.xm-select-glass-dropdown .xm-select-option:hover:not(.xm-select-option-disabled) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+.xm-select-dropdown.xm-select-glass-dropdown .xm-select-option-active {
+  background: rgba(var(--brand-rgb, 239, 68, 68), 0.35) !important;
+  color: #ffffff !important;
+}
+.xm-select-dropdown.xm-select-glass-dropdown .xm-select-options-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}

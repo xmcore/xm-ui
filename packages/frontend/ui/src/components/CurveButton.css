@@ -1,0 +1,6 @@
+/* ═══════════════════════════════════════════════════════════════
+ * CurveButton 模块化样式总装入口 (≤ 30 行)
+ * ═══════════════════════════════════════════════════════════════ */
+@import './CurveButton/base.css';
+@import './CurveButton/animations.css';
+@import './CurveButton/mobile.css';

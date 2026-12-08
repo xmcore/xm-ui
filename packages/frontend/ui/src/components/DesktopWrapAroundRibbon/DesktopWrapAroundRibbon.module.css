@@ -1,0 +1,80 @@
+/**
+ * DesktopWrapAroundRibbon — 桌面 3D 环绕曲面墙硬件加速样式
+ */
+.viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 2000px;
+  perspective-origin: 50% 50%;
+  user-select: none;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  contain: layout style;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cardNode {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ribbon-card-w, 134px);
+  height: var(--ribbon-card-h, 201px);
+  margin-left: calc(var(--ribbon-card-w, 134px) * -0.5);
+  margin-top: calc(var(--ribbon-card-h, 201px) * -0.5);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cardNode:active {
+  cursor: grabbing;
+}
+
+.cardNode:hover {
+  z-index: 999;
+}
+
+.rowStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cardNode:hover > div {
+  border-color: rgba(99, 102, 241, 0.95) !important;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.65), inset 0 0 10px rgba(129, 140, 248, 0.3) !important;
+  transform: none !important;
+}

@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════════════════════════
+ * XM (XMCore) — 全局排版与装饰 Utility Classes
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* 渐变文本 (代替 <GradientTitle>) */
+.text-gradient-brand {
+  background: linear-gradient(135deg, var(--brand, #2f7ef6), var(--product-brand, var(--brand, #2f7ef6)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 区域段落标题 (代替 <SectionHeading>) */
+.heading-section {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.subheading {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* 高亮微型胶囊 (代替 <HighlightPill>) */
+.pill-highlight {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--brand-5);
+  color: var(--brand);
+  border: 1px solid var(--brand-20);
+}
+
+/* 标准分割线 (代替 <Divider>) */
+.xm-hr-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+  width: 100%;
+}

@@ -1,0 +1,88 @@
+/* ═══ Sidebar.css — 全景沉浸通透侧边栏样式 ═══ */
+/* 🛡️ 全生态侧边栏容器地基保证：彻底解决 Web 端及各类父级容器下菜单栏无法撑满底部的历史痛点 */
+.xm-sidebar-container {
+  height: 100% !important;
+  min-height: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* 隔离外部排版样式（如 .prose / prose-ul:ml-6）对侧栏菜单列表的侵入 */
+.xm-sidebar-container ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.xm-sidebar-glass {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .xm-sidebar-glass,
+.dark .xm-sidebar-glass {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 极致通透模式（语义别名） */
+.xm-sidebar-glass.xm-sidebar-transparent {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 显式毛玻璃模式（仅在确实需要独立半透明高斯模糊时使用，绝无右侧硬切分割线） */
+.xm-sidebar-glass.xm-sidebar-frosted {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-right: none !important;
+  border: none !important;
+}
+
+[data-theme="dark"] .xm-sidebar-glass.xm-sidebar-frosted,
+.dark .xm-sidebar-glass.xm-sidebar-frosted {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  border-right: none !important;
+  border: none !important;
+}
+
+/* 底部挂件区域毛玻璃与无边框微光适配：以 8% 半透微光线替代突兀实体高亮白线，完美融入全景毛玻璃 */
+.xm-sidebar-footer-borderless {
+  border-top: none !important;
+}
+
+.xm-sidebar-glass .xm-sidebar-footer,
+.xm-sidebar-footer-glass {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .xm-sidebar-glass .xm-sidebar-footer,
+.dark .xm-sidebar-glass .xm-sidebar-footer,
+[data-theme="dark"] .xm-sidebar-footer-glass,
+.dark .xm-sidebar-footer-glass {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="light"] .xm-sidebar-glass .xm-sidebar-footer,
+.light .xm-sidebar-glass .xm-sidebar-footer,
+[data-theme="light"] .xm-sidebar-footer-glass,
+.light .xm-sidebar-footer-glass {
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
